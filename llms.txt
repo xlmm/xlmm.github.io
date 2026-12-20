@@ -6,6 +6,7 @@
 
 默认分类
 
+- [21 岁的巴菲特：一页纸的选股框架](https://xlmm.github.io/post/buffett-at-21-one-page-framework/): 1951 年，21 岁的巴菲特用 1000 个单词讲完一家公司：行业、模式、优势、盈利、增长、管理层、估值。七问框架，顺序本身就是纪律。
 - [Wafer 咖啡对谈：AI 平权、工作流打法与广告变现](https://xlmm.github.io/post/wafer-talk-two-paths/): AI 平权之后只有两条路：做精品，或者先赚钱。一套已跑通的工作流打法，一周出一款产品；广告变现的两种玩法。
 - [钱的五个方程](https://xlmm.github.io/post/five-equations-of-money/): 复利、72 法则、现值、几何平均、实际回报——五个方程一次跑完。感受可以被设计，方程不会撒谎。
 - [Domino Dreams 代码架构深度研究报告](https://xlmm.github.io/post/domino-dreams-code-architecture/): 一句话结论：Domino Dreams 把 24,673 个类摊成了一座按业务分区的城市——逻辑全在包内，协议是明文 JSON，运营活动是画出来的图，上线新活动不用发版。 本文继上次 Monopoly Go 与 Royal Kingdom 的拆解之后，这次拆的是 SuperPlay 自己的包，看一家头部休闲游戏公司怎么搭长线运营的架构底座。 📖 文中 type[N]/m[N]&hellip;
