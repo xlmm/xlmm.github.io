@@ -7,7 +7,7 @@
     <meta name="renderer" content="webkit">
     <meta name="format-detection" content="telephone=no, email=no, address=no">
 
-    <meta name="generator" content="Gridea Pro 1.2.2">
+    <meta name="generator" content="Gridea Pro 1.4.0">
     <title>Lucas AI 技能与 Agent 完全操作手册 | Lucas</title>
 
     
@@ -308,13 +308,13 @@
 
                 <div class="mod-post__entry wzulli">
                     
-                            <h1 id="lucas-ai--agent-">Lucas AI 技能与 Agent 完全操作手册</h1>
+                            <h1 id="lucas-ai-技能与-agent-完全操作手册">Lucas AI 技能与 Agent 完全操作手册</h1>
 <blockquote>
 <p>覆盖 67 个 Skills（54 全局 + 13 本地）和 10 种 Agent 类型的完整使用指南。<br />
 基于 2026-05-17 实际安装状态编写，每项均标注触发方式、适用场景和你的使用频率。</p>
 </blockquote>
 <hr />
-<h2 id="heading">一、总览</h2>
+<h2 id="一总览">一、总览</h2>
 <table>
 <thead>
 <tr>
@@ -362,9 +362,9 @@
 </tbody>
 </table>
 <hr />
-<h2 id="pai-16-">二、PAI 思维技能（16 项）</h2>
+<h2 id="二pai-思维技能16-项">二、PAI 思维技能（16 项）</h2>
 <p>Algorithm v6.3.0 闭合枚举，Algorithm 根据任务需要自动选用。</p>
-<h3 id="21-">2.1 深度分析类</h3>
+<h3 id="21-深度分析类">2.1 深度分析类</h3>
 <p><strong>IterativeDepth</strong> — 对同一问题进行 2-8 轮不同科学视角的结构化多角度分析。4 轮通常能发现比直接分析多 30-50% 的需求。</p>
 <ul>
 <li>触发：<code>iterative depth</code>, <code>multi-angle</code>, <code>deep dive</code>, <code>what am I missing</code></li>
@@ -385,7 +385,7 @@
 <li>触发：<code>root cause</code>, <code>RCA</code>, <code>5 whys</code>, <code>fishbone</code>, <code>postmortem</code>, <code>incident analysis</code></li>
 <li>适用：事故调查、反复缺陷、事后复盘</li>
 </ul>
-<h3 id="22-">2.2 创意生成类</h3>
+<h3 id="22-创意生成类">2.2 创意生成类</h3>
 <p><strong>BeCreative</strong> — 通过 Verbalized Sampling 发散生成，单次产出 5 个多样候选，选最强。7 种工作流（标准/最大/树状/领域/技术/SyntheticData）。</p>
 <ul>
 <li>触发：<code>be creative</code>, <code>brainstorm</code>, <code>divergent ideas</code>, <code>tree of thoughts</code>, <code>unconventional approach</code></li>
@@ -396,7 +396,7 @@
 <li>触发：<code>ideate</code>, <code>novel ideas</code>, <code>evolve ideas</code>, <code>innovate</code>, <code>breakthrough ideas</code></li>
 <li>适用：需要突破性想法、有充足预算、BeCreative 不够时</li>
 </ul>
-<h3 id="23-">2.3 推理框架类</h3>
+<h3 id="23-推理框架类">2.3 推理框架类</h3>
 <p><strong>FirstPrinciples</strong> — 马斯克式物理学推理：拆解到基本真理 → 挑战每个假设 → 从零重建。三步：DECONSTRUCT / CHALLENGE / RECONSTRUCT。</p>
 <ul>
 <li>触发：<code>first principles</code>, <code>fundamental truths</code>, <code>challenge assumptions</code>, <code>rebuild from scratch</code></li>
@@ -407,7 +407,7 @@
 <li>触发：<code>experiment</code>, <code>hypothesis</code>, <code>science</code>, <code>how do we test</code></li>
 <li>适用：需要严格验证、快速诊断、设计实验</li>
 </ul>
-<h3 id="24-">2.4 对抗与辩论类</h3>
+<h3 id="24-对抗与辩论类">2.4 对抗与辩论类</h3>
 <p><strong>Council</strong> — 多智能体辩论，为每个话题临时组建定制领域专家团，多轮可见对话产生智力摩擦。</p>
 <ul>
 <li>触发：<code>council</code>, <code>debate</code>, <code>multiple perspectives</code>, <code>weigh options</code>, <code>what would experts say</code></li>
@@ -418,7 +418,7 @@
 <li>触发：<code>red team</code>, <code>attack idea</code>, <code>counterarguments</code>, <code>stress test</code>, <code>devil's advocate</code></li>
 <li>适用：压力测试策略、投入前“打孔找问题”</li>
 </ul>
-<h3 id="25-">2.5 质量与评估类</h3>
+<h3 id="25-质量与评估类">2.5 质量与评估类</h3>
 <p><strong>Evals</strong> — AI Agent 评测框架，三种评分器（代码/模型/人类）+ pass@k 评分。</p>
 <ul>
 <li>触发：<code>eval</code>, <code>benchmark</code>, <code>regression test</code>, <code>compare models</code>, <code>pass@k</code></li>
@@ -429,7 +429,7 @@
 <li>触发：<code>BPE</code>, <code>bitter pill</code>, <code>audit setup</code>, <code>over-prompting</code>, <code>trim instructions</code></li>
 <li>适用：清理 CLAUDE.md、检查冗余规则、token 浪费统计</li>
 </ul>
-<h3 id="26-">2.6 全局视角类</h3>
+<h3 id="26-全局视角类">2.6 全局视角类</h3>
 <p><strong>WorldThreatModel</strong> — 对抗 11 个时间跨度（6 月到 50 年）的世界模型，含地缘政治/技术/经济/社会/环境/安全/野卡。</p>
 <ul>
 <li>触发：<code>world model</code>, <code>test idea</code>, <code>future analysis</code>, <code>time horizon</code>, <code>long-term risk</code></li>
@@ -440,7 +440,7 @@
 <li>触发：<code>context search</code>, <code>prior work</code>, <code>previous sessions</code>, <code>cold start</code>, <code>resume</code></li>
 <li>适用：恢复中断工作、查找之前 session</li>
 </ul>
-<h3 id="27-">2.7 核心原语</h3>
+<h3 id="27-核心原语">2.7 核心原语</h3>
 <p><strong>ISA</strong> — 理想状态工件，将“完成”表达为可测试标准（ISC）。Algorithm 在 OBSERVE 阶段自动调用。</p>
 <ul>
 <li>触发：<code>ideal state</code>, <code>ISA</code>, <code>ISC</code>, <code>project spec</code>, <code>articulating done</code></li>
@@ -452,7 +452,7 @@
 <li>适用：从内容提取智慧、威胁建模、改进写作、代码审查、创建图表</li>
 </ul>
 <hr />
-<h2 id="pai-15-">三、PAI 系统/基础设施技能（15 项）</h2>
+<h2 id="三pai-系统基础设施技能15-项">三、PAI 系统/基础设施技能（15 项）</h2>
 <p>PAI Life OS 的运维和管理工具。</p>
 <p><strong>ISA</strong> — Algorithm 核心，每次任务自动调用。12 节锁定结构，ISC 作为可测试标准。</p>
 <p><strong>PAIUpgrade</strong> — PAI 自升级机制。4 并行线程（历史审计 + 用户上下文 + 来源收集 + 内部反思）生成优先级排序的升级建议。定期跑。</p>
@@ -513,9 +513,9 @@
 <li>触发：任何上述子技能的关键词均可触发</li>
 </ul>
 <hr />
-<h2 id="lucas-14-">四、Lucas 自定义技能（14 项）</h2>
+<h2 id="四lucas-自定义技能14-项">四、Lucas 自定义技能（14 项）</h2>
 <p>你的个人化工具和思维框架，安装在 vault 本地。</p>
-<h3 id="41-">4.1 核心思维</h3>
+<h3 id="41-核心思维">4.1 核心思维</h3>
 <p><strong>lucas-perspective</strong> ⭐ 高频（9次/月）</p>
 <ul>
 <li>你的思维操作系统。基于日志、文章、工作文档提炼的 5 个心智模型 + 8 条决策启发式。</li>
@@ -534,7 +534,7 @@
 <li>维特根斯坦 + 苏格拉底 + 波兰尼哲学融合的命题分解系统。Prompt 模式把模糊想法变精准指令；Decision 模式帮你理清纠结。</li>
 <li>触发：<code>/clarify</code>，或指令表述不清晰、面临纠结决策时</li>
 </ul>
-<h3 id="42-">4.2 内容创作</h3>
+<h3 id="42-内容创作">4.2 内容创作</h3>
 <p><strong>humanizer-zh</strong> ⭐ 高频（12次/月）</p>
 <ul>
 <li>去除中文文本 AI 痕迹。识别 24 种 AI 模式 → 重写 → 保留含义 → 维持语调 → 注入灵魂。</li>
@@ -557,7 +557,7 @@
 <ul>
 <li>触发：<code>/ljg-xray-book 《书名》</code></li>
 </ul>
-<h3 id="43-">4.3 平台工具</h3>
+<h3 id="43-平台工具">4.3 平台工具</h3>
 <p><strong>weread-skills</strong> — 微信读书助手。搜书/书架/笔记划线/书评/阅读统计/推荐好书。</p>
 <ul>
 <li>触发：<code>搜书</code>, <code>看看书架</code>, <code>导出笔记</code>, <code>阅读统计</code></li>
@@ -590,7 +590,7 @@
 <li>触发：<code>OSINT</code>, <code>due diligence</code>, <code>background check</code>, <code>find person</code></li>
 </ul>
 <hr />
-<h2 id="10-">五、生产力/开发工具（10 项）</h2>
+<h2 id="五生产力开发工具10-项">五、生产力/开发工具（10 项）</h2>
 <p>日常开发和质量保障。</p>
 <p><strong>check</strong> — 代码审查与发布闭环。审查 diff → 自动修复安全项 → 驱动 ship/release/issue。</p>
 <ul>
@@ -635,7 +635,7 @@
 <li>触发：<code>art</code>, <code>header images</code>, <code>diagrams</code>, <code>mermaid</code>, <code>flowcharts</code>, <code>video</code>, <code>Remotion</code></li>
 </ul>
 <hr />
-<h2 id="7-">六、飞书/协作（7 项）</h2>
+<h2 id="六飞书协作7-项">六、飞书/协作（7 项）</h2>
 <p>Lark CLI 集成，你在工作中高频使用。</p>
 <p><strong>lark-base</strong> — 飞书多维表格全操作：建表/字段管理/记录读写/视图配置/公式字段/跨表计算/工作流/仪表盘/权限。</p>
 <ul>
@@ -665,7 +665,7 @@
 <li>触发：<code>创建 Skill</code>, <code>封装 API</code>, <code>自定义 Skill</code></li>
 </ul>
 <hr />
-<h2 id="5-">七、数据/研究（5 项）</h2>
+<h2 id="七数据研究5-项">七、数据/研究（5 项）</h2>
 <p><strong>Research</strong> ⭐ 偶尔用（3次/月）</p>
 <ul>
 <li>综合研究系统：Quick(1 agent) / Standard(3,默认) / Extensive(12) / Deep(迭代) 四种模式。</li>
@@ -684,9 +684,9 @@
 <li>触发：<code>GDP</code>, <code>inflation</code>, <code>unemployment</code>, <code>economic metrics</code>, <code>FRED</code></li>
 </ul>
 <hr />
-<h2 id="agent-10-">八、Agent 类型（10 种）</h2>
+<h2 id="八agent-类型10-种">八、Agent 类型（10 种）</h2>
 <p>可派发的专业代理，通过 Agent 工具或 Algorithm 自动调用。</p>
-<h3 id="81-">8.1 工作角色代理</h3>
+<h3 id="81-工作角色代理">8.1 工作角色代理</h3>
 <table>
 <thead>
 <tr>
@@ -723,7 +723,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="82-">8.2 研究员代理</h3>
+<h3 id="82-研究员代理">8.2 研究员代理</h3>
 <table>
 <thead>
 <tr>
@@ -766,7 +766,7 @@
 </tr>
 </tbody>
 </table>
-<h3 id="83-">8.3 代理类型对比</h3>
+<h3 id="83-代理类型对比">8.3 代理类型对比</h3>
 <table>
 <thead>
 <tr>
@@ -794,29 +794,29 @@
 </tbody>
 </table>
 <hr />
-<h2 id="heading-1">九、快速场景索引</h2>
-<h3 id="heading-2">日常写作</h3>
+<h2 id="九快速场景索引">九、快速场景索引</h2>
+<h3 id="日常写作">日常写作</h3>
 <p>humanizer-zh → content-research-writer → read → kami</p>
-<h3 id="heading-3">游戏设计决策</h3>
+<h3 id="游戏设计决策">游戏设计决策</h3>
 <p>lucas-perspective → council-of-minds → SystemsThinking → ApertureOscillation</p>
-<h3 id="heading-4">问题排查</h3>
+<h3 id="问题排查">问题排查</h3>
 <p>hunt → RootCauseAnalysis → Science</p>
-<h3 id="heading-5">深度研究</h3>
+<h3 id="深度研究">深度研究</h3>
 <p>Research → agent-reach → ContentAnalysis → ljg-paper</p>
-<h3 id="heading-6">飞书工作</h3>
+<h3 id="飞书工作">飞书工作</h3>
 <p>lark-doc → lark-base → lark-wiki → lark-whiteboard</p>
-<h3 id="pai-">PAI 系统维护</h3>
+<h3 id="pai-系统维护">PAI 系统维护</h3>
 <p>PAIUpgrade → BitterPillEngineering → health → autoresearch</p>
-<h3 id="heading-7">创意突破</h3>
+<h3 id="创意突破">创意突破</h3>
 <p>BeCreative → Ideate → Council → RedTeam</p>
-<h3 id="heading-8">重大决策</h3>
+<h3 id="重大决策">重大决策</h3>
 <p>FirstPrinciples → WorldThreatModel → Council → lucas-perspective</p>
-<h3 id="heading-9">代码质量</h3>
+<h3 id="代码质量">代码质量</h3>
 <p>check → hunt → Evals → Optimize</p>
-<h3 id="heading-10">知识管理</h3>
+<h3 id="知识管理">知识管理</h3>
 <p>Knowledge → obsidian-cli → Migrate → weread-skills → ContextSearch</p>
 <hr />
-<h2 id="-top-10-">十、你的 Top 10 高频技能</h2>
+<h2 id="十你的-top-10-高频技能">十、你的 Top 10 高频技能</h2>
 <p>基于过去 30 天实际调用数据：</p>
 <table>
 <thead>
@@ -1020,7 +1020,7 @@
 
 
 
-    <script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: amore v1.1.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+    <script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: amore v1.1.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 
     </html>

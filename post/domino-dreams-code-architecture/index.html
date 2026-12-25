@@ -7,7 +7,7 @@
     <meta name="renderer" content="webkit">
     <meta name="format-detection" content="telephone=no, email=no, address=no">
 
-    <meta name="generator" content="Gridea Pro 1.2.2">
+    <meta name="generator" content="Gridea Pro 1.4.0">
     <title>Domino Dreams 代码架构深度研究报告 | Lucas</title>
 
     
@@ -322,7 +322,7 @@
 <blockquote>
 <p>📖 文中 <code>type[N]</code>/<code>m[N]</code>/文件行号是反编译清单的坐标（相当于页码），只作证据用，已全部下沉到各节末尾的折叠证据块，读白话可完全跳过。</p>
 </blockquote>
-<h2 id="0-">0. 一段话读懂</h2>
+<h2 id="0-一段话读懂">0. 一段话读懂</h2>
 <p>Domino Dreams 是 SuperPlay（Screenshake 原名，与 Dice Dreams 同厂；<code>SuperPlay.Domino.*</code> 命名空间 <strong>4745 处命中</strong>，grep 实测）的多米诺休闲手游，拆解版本 1.64.1.0，拿到的是<strong>逻辑全在包内</strong>的 IL2CPP 产物（编译后包内仍附带全量类名/方法名清单，即 metadata——这正是静态拆解能进行的原因）。</p>
 <p>把这个包想象成一座<strong>规划良好的城市</strong>：代码按业务分区（变现区、集卡区、玩法区、社交区），区与区之间不串门、只通过「接口邮局」递协议书；对外有<strong>六条专线</strong>（六条 WebSocket 长连接，各连一个微服务）；活动内容由总部（服务端）<strong>传真</strong>过来（配置下发），不用重印城市地图（客户端发版）。整座城市 24,673 幢建筑（类型）、149,003 条管线（方法），全部类名方法名可读——这正是本次拆解能进行的原因。</p>
 <p>五个核心结论，正文逐条给证据：</p>
@@ -333,7 +333,7 @@
 <li><strong>LiveOps 内容管线是四通道配置 + 可视化行为图</strong>：DCX/LCX/MTX/PCX 四族配置（CDN + WS delta 同步），887 类型的 TemplatesBehavior 里藏着一整套 BlueGraph 节点图运行时——<strong>运营活动是画出来的，不是写出来的</strong>（§六）。</li>
 <li><strong>与前作 Dice Dreams 相比完成了一次网络架构换代</strong>：Dice Dreams 走 REST HTTPS API + MessagePack 变体 WS；Domino Dreams 六服务全 WebSocket + 明文 JSON，配置同步也从 REST hash 增量搬进 WS 消息（§八）。</li>
 </ol>
-<h2 id="heading">一、一条消息的旅行（主线）</h2>
+<h2 id="一一条消息的旅行主线">一、一条消息的旅行（主线）</h2>
 <p>从玩家一次点击看整座城市怎么协作：</p>
 <pre><code class="language-flow">玩家点击 → [Domino.Domino 本地规则引擎跑一帧] → [Domino.Game 状态机打包消息]
 → [SocketComponent 六专线之一] → 明文 JSON → wss:// 六微服务 → 服务端记账/回包
@@ -357,7 +357,7 @@
 <p><strong>演出</strong>：回包由 UI 模板组件演出，行为图（BlueGraph）决定演什么——运营活动就是画出来的图（§六）。</p>
 </li>
 </ul>
-<h2 id="heading-1">二、城市分区：程序集全景与分层</h2>
+<h2 id="二城市分区程序集全景与分层">二、城市分区：程序集全景与分层</h2>
 <p>181 个程序集里，SuperPlay 自有代码约 66 个（Domino.* 前缀 51 + spsf-<em>/game-</em> common libs 13 + BoardGame + Assembly-CSharp，grep 计数），其余是 Unity 引擎模块、.NET BCL 和第三方 SDK。自有代码按类型数排序：</p>
 <table>
 <thead>
@@ -515,8 +515,8 @@
 │  Constants(82)  Algorithm(143)  Utils(92)  JsonPatch(15)      │
 └────────────────────────────────────────────────────────────┘
 </code></pre>
-<h2 id="superhttp--socketcomponent-">三、自研网络栈：SuperHTTP + SocketComponent 家族</h2>
-<h3 id="31-superhttp29-">3.1 SuperHTTP：29 个类型的全自研传输栈</h3>
+<h2 id="三自研网络栈superhttp-socketcomponent-家族">三、自研网络栈：SuperHTTP + SocketComponent 家族</h2>
+<h3 id="31-superhttp29-个类型的全自研传输栈">3.1 SuperHTTP：29 个类型的全自研传输栈</h3>
 <p>SuperHTTP.dll 不是对 UnityWebRequest 的封装，是一套完整自研实现：HTTP 客户端（带异步状态机，还内嵌了一层 Mono 风格兼容层）、WebSocket（极简实现，方法集只有开/关/发/收/释放，帧解析自管）、证书 pin 三件套（接口 + 默认实现 + pin 处理器）。</p>
 <p>这套栈选型的含义：Unity 自带网络组件的证书校验链不好做 pin 注入，自研栈让 pin 逻辑完全在自己手里。代价是重造轮子，收益是传输层 100% 可控。</p>
 <details><summary>证据（SuperHTTP 坐标）</summary>
@@ -535,7 +535,7 @@
 </li>
 </ul>
 </details>
-<h3 id="32---">3.2 服务拓扑：一个注册表 + 六条专线</h3>
+<h3 id="32-服务拓扑一个注册表-六条专线">3.2 服务拓扑：一个注册表 + 六条专线</h3>
 <p>客户端启动时先 <code>GET https://prod-spsf-discovery-v2.domino-dreams.com/api/discovery/endpoints</code>，服务端返回一张 12 项端点地图（下表 11 行——CDN_DCX 与 CDN_LCX 两项合并为一行；HTTP/2 响应，server: Kestrel，经 CloudFront HKG54-P1——后端是 ASP.NET Core + CloudFront 边缘分发）：</p>
 <table>
 <thead>
@@ -604,7 +604,7 @@
 </tbody>
 </table>
 <p>两个细节值得划线：<strong>IAP 证书指纹是服务端下发的</strong>（注册表 id=14 的 link 字段就是 SHA-1 指纹，type=CERTIFICATE）——pin 不是硬编码在包里，而是运行时从注册表拉取，可以随时轮换；后端技术栈由响应头坐实（Kestrel + CloudFront）。</p>
-<h3 id="33-socketcomponent">3.3 SocketComponent：六服务共享的连接基类</h3>
+<h3 id="33-socketcomponent六服务共享的连接基类">3.3 SocketComponent：六服务共享的连接基类</h3>
 <p>客户端为每个 WS 服务写了一个 socket 组件（socket 组件 = 维持一条与服务器的长连接并负责收发消息的代码件），全部继承同一个基类——六条连接共用同一套登录/收发/休眠代码，各自只填自己的差异部分。基类 51 个方法构成完整的连接生命周期，白话读法：</p>
 <ul>
 <li>
@@ -640,7 +640,7 @@
 </li>
 </ul>
 </details>
-<h3 id="34---">3.4 请求-响应-推送三模型</h3>
+<h3 id="34-请求-响应-推送三模型">3.4 请求-响应-推送三模型</h3>
 <p>每个发出的请求挂一个「等待回包」对象（可取消/完成/失败/中止），请求带 Id 匹配响应；服务端主动推送走独立队列——wire 格式里的 <code>&quot;Id&quot;</code> 字段就是为这个服务的。连接有休眠协议：App 切后台挂起 socket 省电。</p>
 <details><summary>证据（三模型坐标）</summary>
 <ul>
@@ -652,8 +652,8 @@
 </li>
 </ul>
 </details>
-<h2 id="-jsonbot-">四、协议层：明文 JSON、契约共享、bot 在契约层</h2>
-<h3 id="41-wire-">4.1 wire 格式</h3>
+<h2 id="四协议层明文-json契约共享bot-在契约层">四、协议层：明文 JSON、契约共享、bot 在契约层</h2>
+<h3 id="41-wire-格式">4.1 wire 格式</h3>
 <p>真机 TX 抓包确认，协议没有二进制混淆，消息类型名即文档：</p>
 <pre><code class="language-json">[{&quot;Id&quot;:1,&quot;Error&quot;:0,&quot;Messages&quot;:[{&quot;Item1&quot;:&quot;SPSF.GS.Common.Messages.GetCompensationsRequestMessage&quot;,&quot;Item2&quot;:null}]}]
 </code></pre>
@@ -671,7 +671,7 @@
 </li>
 </ul>
 </details>
-<h3 id="42-">4.2 协议程序集的物理分布</h3>
+<h3 id="42-协议程序集的物理分布">4.2 协议程序集的物理分布</h3>
 <p>协议类型不集中在 Domino.Messages.dll，而是按服务拆在 13 个 common-lib 里（服务端共享契约的客户端镜像）：</p>
 <table>
 <thead>
@@ -753,7 +753,7 @@
 </li>
 </ul>
 </details>
-<h3 id="43-bot-">4.3 Bot 在契约层存在</h3>
+<h3 id="43-bot-在契约层存在">4.3 Bot 在契约层存在</h3>
 <p>四个「玩家画像」契约并列定义在 Domino.Contracts：Race 玩家、<strong>Bot</strong>、好友、锦标赛玩家，均继承同一个 <code>PlayerProfileData</code> 基类。<strong>Bot 和真人共用同一张画像契约</strong>——对局/排行榜/锦标赛里的「玩家」在数据模型层无法区分，客户端消息直接从缓存取 bot 画像。这与 Dice Dreams 抓包里「排行榜 bot/FB 头像池」互为印证：SuperPlay 的对手生态是真人+bot 混池，契约层一开始就为此设计。</p>
 <details><summary>证据（bot 契约坐标）</summary>
 <ul>
@@ -765,7 +765,7 @@
 </li>
 </ul>
 </details>
-<h2 id="heading-2">五、工程栈盘点：第三方与开源库</h2>
+<h2 id="五工程栈盘点第三方与开源库">五、工程栈盘点：第三方与开源库</h2>
 <p>栈的画像一句话：<strong>异步用 UniTask、事件用 MessagePipe、装配用 VContainer、动画 Animancer+spine 双轨、调试面板内置 SRDebugger</strong>——2025-2026 年 Unity 休闲游戏的标准现代栈，没有自研框架倾向，第三方选型全走社区主流。唯一的自研基建是 SuperHTTP（网络）和 BlueGraph（行为图，§六）。<strong>值得注意 Braze 并未在程序集清单中出现</strong>——观测栈实为 Mixpanel + Firebase + AppsFlyer + Embrace 四件。</p>
 <details><summary>证据（第三方库全清单，按用途分组）</summary>
 <p><strong>异步/消息/DI（现代 Unity 三件套）</strong></p>
@@ -934,8 +934,8 @@
 </tbody>
 </table>
 </details>
-<h2 id="--">六、配置与模板系统：四通道配置 + 可视化行为图</h2>
-<h3 id="61-">6.1 四族配置，两条同步路径</h3>
+<h2 id="六配置与模板系统四通道配置-可视化行为图">六、配置与模板系统：四通道配置 + 可视化行为图</h2>
+<h3 id="61-四族配置两条同步路径">6.1 四族配置，两条同步路径</h3>
 <p>启动配置同步走 GCX WS 通道，一次握手带四族配置请求：<strong>MTX</strong>（变现配置，25 个缓存哈希做增量同步——客户端报本地缓存哈希，服务端只回有变化的活动配置）、<strong>PCX</strong>（第二配置通道，单哈希）、<strong>DCX</strong>（数值/服务端配置）与 <strong>LCX</strong>（本地化）不走 WS，走 <strong>CDN 直拉</strong>。客户端侧「baked / cached / live」<strong>三层配置回退</strong>——打进包里的兜底配置、上次会话缓存、本次拉取，弱网也能进游戏。客户端侧对应四个缓存加载器；配置接线是 40 个适配器阵列，每个数据域一个适配器把原始配置翻译成领域对象。</p>
 <details><summary>证据（配置通道坐标）</summary>
 <ul>
@@ -953,7 +953,7 @@
 </li>
 </ul>
 </details>
-<h3 id="62-bluegraph">6.2 BlueGraph：运营活动的可视化编程运行时</h3>
+<h3 id="62-bluegraph运营活动的可视化编程运行时">6.2 BlueGraph：运营活动的可视化编程运行时</h3>
 <p>Domino.TemplatesBehavior.Runtime.dll（887 类型）内嵌一整套 <strong>BlueGraph</strong> 节点图框架（开源可视化编程框架：编辑器里画节点图、运行时按图执行）。<strong>节点库即运营能力清单</strong>：开箱、写活动状态、IAP 选档逻辑（是图节点！）、播音频……样例见证据块。</p>
 <p>这套系统的完整含义：<strong>行为图运行时不直接依赖任何业务系统，全部通过接口端口取能力</strong>（八个 Provider 端口：分析/购买/奖励/玩家状态/弹窗位置/事务/触发器/提示）——图可以由服务端/编辑器任意组合，客户端只保证端口实现齐全。MTX 的活动/offer/弹窗逻辑<strong>在编辑器里画图生成</strong>，随 MTX 配置下发执行。新增一个运营活动不需要发版——Templates（489 类型，UI 模板组件）+ TemplatesBehavior（887 类型，图执行引擎）+ MTX delta 同步构成完整 LiveOps 内容管线。具体模板样例：补偿模板、徽章组件、开箱动画、贴纸动画。</p>
 <details><summary>证据（BlueGraph 坐标）</summary>
@@ -975,14 +975,14 @@
 </li>
 </ul>
 </details>
-<h3 id="63-">6.3 变现域的组织方式</h3>
+<h3 id="63-变现域的组织方式">6.3 变现域的组织方式</h3>
 <p>Domino.MTX（927 类型）内部按事件类型组织：活动战役/工厂/行为系统/自动开启/徽章覆盖/挑战系统等，活动事件实现类与配置数据类分离——<strong>配置驱动</strong>，和 §6.2 的行为图闭环。DreamClub（订阅制俱乐部）作为独立产品线挂在同一域。</p>
 <details><summary>证据（MTX 组织坐标）</summary>
 <ul>
 <li><code>MTXCampaign</code> / <code>MTXCampaignFactory</code> / <code>MTXBehaviorSystem</code> / <code>MTXAutoOpenSystem</code> / <code>MTXBadgeOverrideSystem</code> / <code>MTXChallengeSystem</code> 等（来源: dump_structures.txt:37671 节 type[7903]-[7924]）；活动事件实现类 <code>MTXAysOfferEvent</code> / <code>MTXPerformForcedActionEvent</code>（type[7829]/[7830]）；配置数据类（<code>BonusData</code> / <code>ConversionData</code> / <code>ConversionTierData</code> / <code>TaskBoosterData</code> / <code>AssetsData</code>，type[7827]-[7837]）；DreamClub <code>MTXDreamClubBenefitsEvent</code> / <code>DreamClubData</code>（dump_structures.txt:325,13041-13302）</li>
 </ul>
 </details>
-<h2 id="heading-3">七、工程质量评估</h2>
+<h2 id="七工程质量评估">七、工程质量评估</h2>
 <p><strong>栈的年龄：全新。</strong> Unity 6000.4.12f1（Unity 6 是 2025 年后的最新大版本线）；IL2CPP metadata v39 新到 Il2CppDumper 直接崩溃，本次靠 REA 直拆 metadata 才解开。targetSdk 36。版本 1.64.1.0——版本号已迭代到第 64 个 minor 版本，发布节奏极快。</p>
 <p><strong>规模</strong>：24,673 类型 / 149,003 方法，自有代码合计 10,563 类型。单一程序集最大 2,752 类型（Domino.Game），但内部按子命名空间继续切分——巨型程序集内部仍有模块纪律。</p>
 <p><strong>工程化程度</strong>（白话）：</p>
@@ -1030,7 +1030,7 @@
 </li>
 </ul>
 </details>
-<h2 id="-dice-dreams-">八、与 Dice Dreams 同门对比：一次网络架构换代</h2>
+<h2 id="八与-dice-dreams-同门对比一次网络架构换代">八、与 Dice Dreams 同门对比：一次网络架构换代</h2>
 <p>同为 SuperPlay 出品，两代产品的抓包证据并排看，演进脉络清晰：</p>
 <table>
 <thead>
@@ -1093,7 +1093,7 @@
 </li>
 </ol>
 <p>（前作证据来源：Dice Dreams 真机抓包战报；本作证据来源：本作协议清单全文与 discovery 响应抓包。）</p>
-<h2 id="heading-4">九、可借鉴的工程实践（站在长线休闲游戏团队的视角）</h2>
+<h2 id="九可借鉴的工程实践站在长线休闲游戏团队的视角">九、可借鉴的工程实践（站在长线休闲游戏团队的视角）</h2>
 <p>按可迁移性排序，每条注明成本档位：</p>
 <ol>
 <li>
@@ -1255,7 +1255,7 @@
 
 
 
-    <script>console.log("\n%c ✦ Gridea Pro v1.2.2 %c · Theme: amore v1.1.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+    <script>console.log("\n%c ✦ Gridea Pro v1.4.0 %c · Theme: amore v1.1.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
 </body>
 
     </html>

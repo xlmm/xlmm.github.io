@@ -6,6 +6,7 @@
 
 默认分类
 
+- [AI 的能力堆叠史:从推理核心到 Agent 组织](https://xlmm.github.io/post/ai-capability-stack-history/): 2020 年以来 AI 的进步,一半来自模型,另一半来自逐层加装的外挂能力层。七个先天缺陷对应七层堆叠,依赖链决定顺序,标准化标志成熟。看懂这张缺陷清单被逐项划掉的历史,就能推演下一步「身体还缺什么」。
 - [21 岁的巴菲特：一页纸的选股框架](https://xlmm.github.io/post/buffett-at-21-one-page-framework/): 1951 年，21 岁的巴菲特用 1000 个单词讲完一家公司：行业、模式、优势、盈利、增长、管理层、估值。七问框架，顺序本身就是纪律。
 - [Wafer 咖啡对谈：AI 平权、工作流打法与广告变现](https://xlmm.github.io/post/wafer-talk-two-paths/): AI 平权之后只有两条路：做精品，或者先赚钱。一套已跑通的工作流打法，一周出一款产品；广告变现的两种玩法。
 - [钱的五个方程](https://xlmm.github.io/post/five-equations-of-money/): 复利、72 法则、现值、几何平均、实际回报——五个方程一次跑完。感受可以被设计，方程不会撒谎。
